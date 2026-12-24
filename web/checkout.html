@@ -597,12 +597,12 @@
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({ items: [{ id: "cognitive-engine-v2" }] }),
                 });
-                const { clientSecret } = await response.json();
+                const { clientSecret, publishableKey } = await response.json();
                 
-                // Note: The UI looks great, but requires a valid publishable key.
-                // Using a default test key to ensure parsing works.
-                stripe = Stripe("pk_test_TYooMQauvdEDq54NiTphI7jx");
-                
+                // The publishable key comes from the server (STRIPE_PUBLISHABLE_KEY),
+                // so it always matches the secret key that created the intent.
+                stripe = Stripe(publishableKey);
+
                 const appearance = {
                     theme: 'night',
                     variables: {

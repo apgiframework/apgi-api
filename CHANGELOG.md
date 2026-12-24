@@ -25,6 +25,8 @@ runs the v1.2 core for simulation sessions only; see `docs/THEORY.md`.
   dashboard files, which `/console` and the dashboard route need.
 - Web: corrected the landing page's authentication and rate-limit answers and removed
   answers about retention and custom architectures that the code does not support.
+- Checkout: the page takes the Stripe publishable key from `/v1/payments/create-intent`
+  instead of a hard-coded test key.
 - Security: aiohttp 3.14.4, PyJWT 2.15.0, OpenTelemetry 1.45.2 / 0.66b2 (`pip-audit` clean).
 - Deployment: the production image now installs the pinned `requirements-prod.txt`, which
   includes the Google Cloud clients that `requirements.txt` lacked.

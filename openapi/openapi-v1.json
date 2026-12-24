@@ -2857,10 +2857,15 @@
           "clientSecret": {
             "title": "Clientsecret",
             "type": "string"
+          },
+          "publishableKey": {
+            "title": "Publishablekey",
+            "type": "string"
           }
         },
         "required": [
-          "clientSecret"
+          "clientSecret",
+          "publishableKey"
         ],
         "title": "PaymentIntentCreateResponse",
         "type": "object"

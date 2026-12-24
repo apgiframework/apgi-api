@@ -52,6 +52,7 @@ class PaymentIntentCreateRequest(BaseModel):
 
 class PaymentIntentCreateResponse(BaseModel):
     clientSecret: str
+    publishableKey: str
 
 
 @router.post(
@@ -99,7 +100,10 @@ async def create_payment_intent(request: PaymentIntentCreateRequest) -> PaymentI
                 "enabled": True,
             },
         )
-        return PaymentIntentCreateResponse(clientSecret=intent.client_secret)  # type: ignore
+        return PaymentIntentCreateResponse(
+            clientSecret=intent.client_secret,  # type: ignore[arg-type]
+            publishableKey=settings.stripe_publishable_key,
+        )
 
     except HTTPException:
         raise
