@@ -84,9 +84,19 @@ it tests the core or a named extension.
 This repository is the research-pilot service: participants, consent, behavioural trial
 ingestion, scoring, norms and psychometrics.
 
-**It does not implement the APGI equations above.** The `/v1/sessions` simulation engine
-is a placeholder that returns fixed values, so its output is not a model prediction and
-does not conform to the SSOT computational tests (§24). Latent-state fields are also
-withheld by the identifiability (K7) gate. Do not report anything from those endpoints as
-an APGI result. Experimental background tasks can call a separate `apgi_system` package if one is
-installed; it is not part of this repository and its conformance has not been checked here.
+The `/v1/sessions` simulation engine runs the **canonical core** above, through the reference
+implementation [`apgi-implementation`](https://github.com/apgiframework/apgi-implementation)
+(`apgi` 1.2.0, pinned by commit), at the declared operating point OP-V12 (SSOT §9.3).
+Conformance of that core is tested in that repository and in `apgi-lean`; this repository
+tests that its adapter reproduces the reference pipeline exactly.
+
+- **Inputs.** `POST /v1/sessions/{id}/step` takes `x_e`, `x_i` and optionally `x_hat_e`,
+  `x_hat_i`. One step advances `dt` (10 ms by default).
+- **Parameters.** `custom_config` overrides core parameters only. Extensions are not
+  available; other keys are listed under `ignored_config_keys` and have no effect.
+- **Outputs.** S, θ and the precisions are withheld by the identifiability (K7) gate. A
+  client can run a simulation but cannot yet read its latent trajectory.
+
+Simulation output is a model prediction under chosen parameters. It is not data about any
+person and not evidence for the theory. Experimental background tasks can call a separate
+`apgi_system` package if one is installed; its conformance has not been checked here.

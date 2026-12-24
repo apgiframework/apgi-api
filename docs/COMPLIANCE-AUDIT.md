@@ -1,5 +1,9 @@
 # apgi-api compliance audit against the project register
 
+> **Superseded in part.** This audit describes the branch named below. Later commits added,
+> among other things, the hash-chained audit log, the exposure gate, idempotent trial
+> ingestion and removal of development routes in production. Re-audit before relying on a row.
+
 Audited: branch `claude/brave-bardeen-dji3hw` (includes the screening / tier / form-order work).
 Scope: the 453 register rows supplied, grouped into 24 clusters below.
 

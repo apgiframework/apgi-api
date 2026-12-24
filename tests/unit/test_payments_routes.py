@@ -48,6 +48,7 @@ def mock_settings() -> Generator[Mock, None, None]:
     with patch("app.routes.payments.settings") as mock:
         mock.stripe_webhook_secret = "whsec_test_secret"
         mock.stripe_secret_key = "sk_test_key"
+        mock.stripe_publishable_key = "pk_test_key"
         yield mock
 
 
@@ -78,10 +79,11 @@ class TestCreatePaymentIntent:
             yield mock
 
     @pytest.mark.asyncio
-    async def test_success(self, mock_stripe: Mock) -> None:
+    async def test_success(self, mock_stripe: Mock, mock_settings: Mock) -> None:
         request = PaymentIntentCreateRequest(items=[{"id": "cognitive-engine-v2"}], currency="usd")
         result = await create_payment_intent(request)
         assert result.clientSecret == "test_secret"
+        assert result.publishableKey == "pk_test_key"
 
     @pytest.mark.asyncio
     async def test_missing_item_id(self, mock_stripe: Mock) -> None:

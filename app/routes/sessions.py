@@ -342,7 +342,14 @@ async def create_session(
         return SessionCreateResponse(**cached_response)
 
     # Create session
-    session_id = await manager.create_session(request, user_id=current_user.user_id)
+    try:
+        session_id = await manager.create_session(request, user_id=current_user.user_id)
+    except ValueError as e:
+        # For example an APGI parameter outside the specification's range
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail=f"Cannot create session: {e}",
+        )
 
     # Get session details
     sim_session = await manager.get_session(session_id)

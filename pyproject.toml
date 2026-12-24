@@ -8,7 +8,7 @@ version = "1.2.0"
 description = "Standalone REST API for the APGI system"
 readme = "README.md"
 requires-python = ">=3.12"
-license = {text = "Apache-2.0"}
+license = {text = "MIT"}
 authors = [
     {name = "APGI Team", email = "team@apgi.example.com"}
 ]
@@ -16,7 +16,7 @@ keywords = ["api", "rest", "fastapi", "consciousness", "cognitive-science"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Science/Research",
-    "License :: OSI Approved :: Apache Software License",
+    "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.12",
     "Framework :: FastAPI",
@@ -52,6 +52,7 @@ dependencies = [
     "stripe>=7.0.0",
     "pyotp>=2.9.0",
     "aiohttp>=3.14.4",
+    "apgi @ https://github.com/apgiframework/apgi-implementation/archive/198685e123ec8cf8c15c32ec5a48b92ebed74941.tar.gz",
 ]
 
 [project.optional-dependencies]

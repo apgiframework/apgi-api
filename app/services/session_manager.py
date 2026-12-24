@@ -19,11 +19,11 @@ import redis.asyncio as redis
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app import APGISystem
 from app.config import settings
 from app.database.models import Session as SessionModel
 from app.database.models import SessionTemplate
 from app.models.schemas import SessionCreateRequest
+from app.services.apgi_engine import APGISystem, seed_for
 
 logger = logging.getLogger(__name__)
 
@@ -113,7 +113,7 @@ class SimulationSession:
 
         # Initialize APGI system
         config_path = config.get("config_path")
-        self.apgi_system = APGISystem(config_path=config_path)
+        self.apgi_system = APGISystem(config_path=config_path, default_seed=seed_for(session_id))
 
         # Apply custom config overrides if provided
         if "custom_config" in config and config["custom_config"]:
@@ -153,65 +153,14 @@ class SimulationSession:
 
     def _capture_state(self) -> Dict[str, Any]:
         """Capture complete system state for pause/resume."""
-        state = self.apgi_system.get_state()
-
-        # Explicitly capture subsystem states for full restoration
-        state["allostasis"] = self.apgi_system.allostasis.save_state()
-        state["body"] = self.apgi_system.body.save_state()
-        state["precision"] = self.apgi_system.precision.save_state()
-        state["workspace"] = self.apgi_system.workspace.save_state()
-        state["self_model"] = self.apgi_system.self_model.save_state()
-        state["ignition"] = self.apgi_system.ignition.save_state()
-        return state
+        return self.apgi_system.get_state()
 
     def _restore_state(self, state: Dict[str, Any]) -> None:
         """Restore system state from snapshot."""
-        # Restore complete system state from snapshot
         if not state:
             logger.warning(f"Session {self.session_id} attempting to restore empty state")
             return
-
-        # Restore basic simulation properties
-        self.apgi_system.time = state.get("time", 0.0)
-        self.apgi_system.history = state.get("history", {})
-
-        # Restore subsystem states if available
-        if "allostasis" in state:
-            self.apgi_system.allostasis.load_state(state["allostasis"])
-
-        if "body" in state:
-            self.apgi_system.body.load_state(state["body"])
-
-        if "precision" in state:
-            self.apgi_system.precision.load_state(state["precision"])
-
-        if "workspace" in state:
-            self.apgi_system.workspace.load_state(state["workspace"])
-
-        if "self_model" in state:
-            self.apgi_system.self_model.load_state(state["self_model"])
-
-        if "ignition" in state:
-            self.apgi_system.ignition.load_state(state["ignition"])
-
-        # Restore any other dynamic attributes from state
-        for key, value in state.items():
-            if (
-                hasattr(self.apgi_system, key)
-                and key
-                not in [
-                    "time",
-                    "history",
-                    "allostasis",
-                    "body",
-                    "precision",
-                    "workspace",
-                    "self_model",
-                    "ignition",
-                ]
-                and key.isidentifier()
-            ):
-                setattr(self.apgi_system, key, value)
+        self.apgi_system.load_state(state)
 
         logger.info(f"Session {self.session_id} full state restored")
 
@@ -344,14 +293,6 @@ class SimulationSession:
             # Execute step in APGI system
             state = self.apgi_system.step(extero_input)
             self.updated_at = datetime.now(timezone.utc)
-
-            # Store historical ignition data for accurate event annotation
-            history = state.setdefault("history", {})
-            ignition_data = state.get("ignition", {})
-            ignition_signals = history.setdefault("ignition_signals", [])
-            ignition_signals.append(ignition_data.get("total_signal", 0.0))
-            ignition_thresholds = history.setdefault("ignition_thresholds", [])
-            ignition_thresholds.append(ignition_data.get("threshold", 2.0))
 
             return state
 

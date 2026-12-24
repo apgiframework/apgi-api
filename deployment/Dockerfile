@@ -44,6 +44,10 @@ ENV PATH=/home/apgi/.local/bin:$PATH
 # Copy application code
 COPY --chown=apgi:apgi app/ ./app/
 COPY --chown=apgi:apgi alembic.ini identifiers.yaml ./
+# Served by /console and the metrics dashboard. The marketing pages in web/ are
+# deliberately left out of the API image.
+COPY --chown=apgi:apgi web/console/ ./web/console/
+COPY --chown=apgi:apgi web/dashboard.html ./web/
 
 # Switch to non-root user
 USER apgi
