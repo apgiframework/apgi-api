@@ -523,7 +523,7 @@ console.log(await response.json());</code></pre>
                                 <iconify-icon icon="lucide:chevron-down" class="text-xl"></iconify-icon>
                             </button>
                             <div class="faq-content">
-                                <p class="text-[#838282] leading-relaxed">All requests must be authenticated using a standard Bearer Token via the Authorization header. You can generate and rotate these keys in your developer dashboard.</p>
+                                <p class="text-[#838282] leading-relaxed">Sign in with POST /v1/auth/login and send the access token as a Bearer token in the Authorization header. Refresh it with POST /v1/auth/refresh.</p>
                             </div>
                         </div>
                         <div class="faq-item border-b border-[#111111]/10 pb-6">
@@ -532,25 +532,7 @@ console.log(await response.json());</code></pre>
                                 <iconify-icon icon="lucide:chevron-down" class="text-xl"></iconify-icon>
                             </button>
                             <div class="faq-content">
-                                <p class="text-[#838282] leading-relaxed">Rate limits depend on your tier. Professional accounts allow up to 500 requests per minute with bursts up to 800 for high-frequency ignition events.</p>
-                            </div>
-                        </div>
-                        <div class="faq-item border-b border-[#111111]/10 pb-6">
-                            <button onclick="toggleFaq(this)" class="w-full flex justify-between items-center text-left py-4">
-                                <span class="text-lg font-bold">How long is simulation data retained?</span>
-                                <iconify-icon icon="lucide:chevron-down" class="text-xl"></iconify-icon>
-                            </button>
-                            <div class="faq-content">
-                                <p class="text-[#838282] leading-relaxed">By default, APGI retains detailed session metrics for 30 days. High-level trends and historical ignition logs are stored for 12 months unless otherwise configured.</p>
-                            </div>
-                        </div>
-                        <div class="faq-item border-b border-[#111111]/10 pb-6">
-                            <button onclick="toggleFaq(this)" class="w-full flex justify-between items-center text-left py-4">
-                                <span class="text-lg font-bold">Can I use custom neural architectures?</span>
-                                <iconify-icon icon="lucide:chevron-down" class="text-xl"></iconify-icon>
-                            </button>
-                            <div class="faq-content">
-                                <p class="text-[#838282] leading-relaxed">Custom architectures are supported on Enterprise plans, allowing researchers to define their own allostatic loops and ignition scoring functions.</p>
+                                <p class="text-[#838282] leading-relaxed">By default, 60 requests per minute per client on each endpoint. Deployment operators can change this limit.</p>
                             </div>
                         </div>
                     </div>

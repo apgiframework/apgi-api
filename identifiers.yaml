@@ -96,7 +96,7 @@ infrastructure:
   keyless_ci: true              # Workload Identity Federation; no service-account key files (§9.6)
 
 licences:
-  code: "Apache-2.0"
+  code: "MIT"
   documentation: "CC-BY-4.0"
   reference_dataset: "restricted"   # per research consent; not CC0 by default
 

@@ -20,6 +20,11 @@ runs the v1.2 core for simulation sessions only; see `docs/THEORY.md`.
 - Simulation sessions now run the APGI v1.2 canonical core (`apgi` 1.2.0 from
   `apgi-implementation`, pinned by commit) in place of a placeholder that returned fixed
   values. Step inputs and core parameters are validated; invalid ones are rejected.
+- Licence: software is now MIT (was Apache-2.0), matching APGI SSOT v1.2 Table 1.
+- Deployment: the production image now includes the operator console and metrics
+  dashboard files, which `/console` and the dashboard route need.
+- Web: corrected the landing page's authentication and rate-limit answers and removed
+  answers about retention and custom architectures that the code does not support.
 - Security: aiohttp 3.14.4, PyJWT 2.15.0, OpenTelemetry 1.45.2 / 0.66b2 (`pip-audit` clean).
 - Deployment: the production image now installs the pinned `requirements-prod.txt`, which
   includes the Google Cloud clients that `requirements.txt` lacked.
