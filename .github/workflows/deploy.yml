@@ -71,9 +71,12 @@ jobs:
 
       - name: Migrations apply to an empty database and match the ORM
         env:
-          DATABASE_URL: postgresql://test:test@localhost:5432/apgi_test
+          # Its own database: the test steps above leave tables in apgi_test.
+          DATABASE_URL: postgresql://test:test@localhost:5432/apgi_migrations
           ENVIRONMENT: test
+          PGPASSWORD: test
         run: |
+          createdb -h localhost -U test apgi_migrations
           alembic upgrade head
           PYTHONPATH=. python scripts/check_migration_drift.py
 
