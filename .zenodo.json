@@ -8,7 +8,7 @@
     }
   ],
   "license": "Apache-2.0",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "upload_type": "software",
   "access_right": "open",
   "keywords": [
@@ -20,6 +20,11 @@
     "REST API"
   ],
   "related_identifiers": [
+    {
+      "identifier": "10.17605/OSF.IO/YK29G",
+      "relation": "isSupplementTo",
+      "resource_type": "publication"
+    },
     {
       "identifier": "https://osf.io/t5hcq",
       "relation": "isSupplementTo",

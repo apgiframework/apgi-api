@@ -74,6 +74,9 @@ def render_readme_block(ids: dict[str, Any]) -> str:
             if osf.get("registration_instrument_guid")
             else ""
         ),
+        f"- **OSF registration DOI:** [{osf['registration_doi']}]"
+        f"(https://doi.org/{osf['registration_doi']})",
+        f"- **APGI framework version:** `{ids['code']['framework_version']}`",
         f"- **Zenodo concept DOI:** [{zenodo['concept_doi']}]({zenodo['concept_doi_url']})"
         f"{resolves_note}",
         f"- **Version DOI:** {zenodo['version_doi'] or '_not yet minted — cut a tagged release_'}",
@@ -196,10 +199,15 @@ def render_zenodo_json(ids: dict[str, Any]) -> str:
         ],
         "related_identifiers": [
             {
+                "identifier": osf["registration_doi"],
+                "relation": "isSupplementTo",
+                "resource_type": "publication",
+            },
+            {
                 "identifier": osf["project_url"],
                 "relation": "isSupplementTo",
                 "resource_type": "dataset",
-            }
+            },
         ],
     }
     return json.dumps(payload, indent=2, sort_keys=False) + "\n"

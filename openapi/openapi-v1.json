@@ -5587,7 +5587,7 @@
   "info": {
     "description": "REST API for Allostatic Precision-Gated Ignition consciousness modeling.\n\n## Rate Limiting\n\nThis API implements rate limiting to ensure fair usage and protect against abuse:\n\n- **Default Rate Limit**: 60 requests per minute per client\n- **Rate limiting is based on IP address** and applies to all endpoints\n- **Rate limit headers** are included in all responses:\n  - `X-RateLimit-Limit`: Maximum requests allowed per time window\n  - `X-RateLimit-Remaining`: Remaining requests in current window\n  - `X-RateLimit-Reset`: Time when the rate limit resets (Unix timestamp)\n\nWhen the rate limit is exceeded, the API returns HTTP 429 (Too Many Requests) with details about when to retry.\n\n## Authentication\n\nAll endpoints except `/health`, `/docs`, and `/openapi.json` require authentication using JWT tokens:\n- Include `Authorization: Bearer <token>` in request headers\n- Obtain tokens via the `/v1/auth/login` endpoint\n- Refresh tokens using `/v1/auth/refresh` before expiration\n\n## Data Formats\n\n- All timestamps use ISO 8601 format with UTC timezone\n- JSON is the primary data exchange format\n- Binary data (exports) uses appropriate MIME types\n",
     "title": "APGI System API",
-    "version": "1.1.0"
+    "version": "1.2.0"
   },
   "openapi": "3.1.0",
   "paths": {

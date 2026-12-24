@@ -587,7 +587,7 @@ class WebhookDelivery(Base):  # type: ignore[misc, valid-type]
         return f"<WebhookDelivery(delivery_id={self.delivery_id}, status={self.status})>"
 
 
-class AuditChainHead(Base):
+class AuditChainHead(Base):  # type: ignore[misc, valid-type]
     """Single-row lock target that serialises audit appends, even on an empty chain."""
 
     __tablename__ = "audit_chain_head"

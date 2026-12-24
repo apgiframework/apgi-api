@@ -10,8 +10,8 @@ from app import __version__
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def test_version_is_1_1_0() -> None:
-    assert __version__ == "1.1.0"
+def test_version_is_1_2_0() -> None:
+    assert __version__ == "1.2.0"
 
 
 def test_pyproject_matches_package_version() -> None:

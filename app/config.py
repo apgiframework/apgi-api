@@ -303,7 +303,9 @@ class Settings:
         # (e.g. '{"v1": "<old key>", "v2": "<current key>"}'). Rows verify against the
         # key named by their own signing_key_version; AUDIT_SIGNING_KEY is always the
         # key for AUDIT_SIGNING_KEY_VERSION.
-        self.audit_signing_keys: dict = self._parse_audit_keys(os.getenv("AUDIT_SIGNING_KEYS"))
+        self.audit_signing_keys: dict[str, str] = self._parse_audit_keys(
+            os.getenv("AUDIT_SIGNING_KEYS")
+        )
 
         # The four consent purposes, independently versioned. A participant
         # must grant each before their data may be used for that purpose
@@ -360,7 +362,7 @@ class Settings:
         self.__post_init__()
 
     @staticmethod
-    def _parse_audit_keys(raw: Optional[str]) -> dict:
+    def _parse_audit_keys(raw: Optional[str]) -> dict[str, str]:
         if not raw:
             return {}
         import json

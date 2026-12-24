@@ -18,6 +18,9 @@ from app.main import create_app
 from app.models.schemas import TokenPayload
 from app.services.authorization import get_current_user
 from app.services.scoring import score_session
+from tests.integration.grading_support import raw_response, stroop_key  # noqa: F401
+
+pytestmark = pytest.mark.usefixtures("stroop_key")
 
 
 def _make_user(roles: list[str], user_id: str) -> TokenPayload:
@@ -97,7 +100,7 @@ def _score_two_sessions(
                 "seq_no": i,
                 "task_type": "stroop",
                 "trial_index": i,
-                "correct": i < n_correct,
+                "response_value": raw_response(i < n_correct),
             }
             for i in range(n_trials)
         ]
