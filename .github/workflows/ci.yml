@@ -90,7 +90,13 @@ jobs:
       - name: Install dependencies
         run: |
           pip install -e ".[dev]"
-          pip install bandit safety
+          pip install bandit
+          # Scan the project's packages only: safety goes in its own venv so that
+          # its dependencies (never shipped, some capped below fixed releases)
+          # are not reported as ours.
+          pip freeze --exclude-editable > "$RUNNER_TEMP/installed.txt"
+          python -m venv "$RUNNER_TEMP/safety"
+          "$RUNNER_TEMP/safety/bin/pip" install safety
 
       - name: Run Bandit security scan
         run: |
@@ -99,10 +105,9 @@ jobs:
 
       - name: Check for known vulnerabilities
         run: |
-          safety check --json --output safety-report.json || true
-          # SFTY-20260902-58666: nltk is installed only as a dependency of `safety`
-          # itself (CI tooling, not shipped with the API); no patched release yet.
-          safety check --ignore=SFTY-20260902-58666
+          "$RUNNER_TEMP/safety/bin/safety" check -r "$RUNNER_TEMP/installed.txt" \
+            --json --output safety-report.json || true
+          "$RUNNER_TEMP/safety/bin/safety" check -r "$RUNNER_TEMP/installed.txt"
 
       - name: Upload security scan results
         uses: actions/upload-artifact@v4
