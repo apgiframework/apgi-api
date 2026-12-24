@@ -82,6 +82,9 @@ web:
   api: "https://api.apgiframework.com"
   api_version: "v1"
 
+# Skipped for 1.2.0, deliberately left unset. SSOT v1.2 records ethics approval as pending,
+# with the sponsoring institution and reference number to be added by a timestamped OSF
+# amendment before enrollment. Do not enroll participants while these fields are unset.
 ethics:
   reviewer: null                # TODO — commercial IRB or university committee (§7.3)
   approval_number: null         # TODO — attaches to the OSF registration as a dated addendum
