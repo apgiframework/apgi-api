@@ -218,9 +218,9 @@ class TestSimulationSession:
         s = SimulationSession(VALID_UUID, {})
         s.is_running = True
         apgi_patch.step.return_value = {"time": 1.0, "history": {}}
-        result = await s.step("input_data")
-        assert "history" in result
-        assert "ignition_signals" in result["history"]
+        result = await s.step({"x_e": 1.0})
+        apgi_patch.step.assert_called_once_with({"x_e": 1.0})
+        assert result == {"time": 1.0, "history": {}}
 
     @pytest.mark.asyncio
     async def test_step_not_running_raises(self, apgi_patch: MagicMock) -> None:
@@ -239,24 +239,12 @@ class TestSimulationSession:
     def test_capture_state(self, apgi_patch: MagicMock) -> None:
         s = SimulationSession(VALID_UUID, {})
         apgi_patch.get_state.return_value = {"time": 0.0}
-        state = s._capture_state()
-        assert "allostasis" in state
-        assert "body" in state
+        assert s._capture_state() == {"time": 0.0}
 
     def test_restore_state(self, apgi_patch: MagicMock) -> None:
         s = SimulationSession(VALID_UUID, {})
-        state = {
-            "time": 5.0,
-            "history": {"events": []},
-            "allostasis": {},
-            "body": {},
-            "precision": {},
-            "workspace": {},
-            "self_model": {},
-            "ignition": {},
-        }
-        s._restore_state(state)
-        assert apgi_patch.time == 5.0
+        s._restore_state({"time": 5.0})
+        apgi_patch.load_state.assert_called_once_with({"time": 5.0})
 
     def test_restore_empty_state_logs_warning(self, apgi_patch: MagicMock) -> None:
         s = SimulationSession(VALID_UUID, {})

@@ -28,3 +28,6 @@ setuptools>=69.0.0
 stripe>=7.0.0
 aiohttp>=3.14.4
 cryptography>=42.0.0
+
+# APGI SSOT v1.2 reference core (MIT), pinned by commit
+apgi @ https://github.com/apgiframework/apgi-implementation/archive/198685e123ec8cf8c15c32ec5a48b92ebed74941.tar.gz

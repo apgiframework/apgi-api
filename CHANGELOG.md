@@ -8,7 +8,7 @@ the apgiframework/apgi-framework release they ship alongside.
 ## [1.2.0] — not yet tagged
 
 Versioned against APGI framework v1.2 (Single Source of Truth, 2026-12-09). The service
-does not implement the APGI equations; see `docs/THEORY.md`.
+runs the v1.2 core for simulation sessions only; see `docs/THEORY.md`.
 
 - Identifiers: concept DOI corrected to 10.5281/zenodo.21632263 (SSOT Table 1); OSF
   registration DOI, framework version and framework-release DOI added.
@@ -17,6 +17,9 @@ does not implement the APGI equations; see `docs/THEORY.md`.
   are not in this repository; wording now refers to access consciousness.
 - CI: fixed the flake8 and `mypy --strict` failures and brought integration tests up to
   date with study-scoped access, server-side grading and the completion rules.
+- Simulation sessions now run the APGI v1.2 canonical core (`apgi` 1.2.0 from
+  `apgi-implementation`, pinned by commit) in place of a placeholder that returned fixed
+  values. Step inputs and core parameters are validated; invalid ones are rejected.
 - Security: aiohttp 3.14.4, PyJWT 2.15.0, OpenTelemetry 1.45.2 / 0.66b2 (`pip-audit` clean).
 - Deployment: the production image now installs the pinned `requirements-prod.txt`, which
   includes the Google Cloud clients that `requirements.txt` lacked.

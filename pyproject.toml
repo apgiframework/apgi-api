@@ -52,6 +52,7 @@ dependencies = [
     "stripe>=7.0.0",
     "pyotp>=2.9.0",
     "aiohttp>=3.14.4",
+    "apgi @ https://github.com/apgiframework/apgi-implementation/archive/198685e123ec8cf8c15c32ec5a48b92ebed74941.tar.gz",
 ]
 
 [project.optional-dependencies]
