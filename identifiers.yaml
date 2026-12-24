@@ -11,7 +11,7 @@
 # Fields marked TODO are outstanding items named in §0.0 of the empirical plan.
 
 schema_version: 1
-last_reviewed: 2026-10-17
+last_reviewed: 2026-12-24
 
 researcher:
   orcid: "0009-0005-0328-2896"
@@ -25,6 +25,7 @@ osf:
   project_url: "https://osf.io/t5hcq"
   registration_instrument_guid: "yk29g"
   registration_instrument_url: "https://osf.io/yk29g"
+  registration_doi: "10.17605/OSF.IO/YK29G"
   registration_criterion_guid: null
   registration_criterion_url: null
 
@@ -33,15 +34,21 @@ zenodo:
   # version DOI (this deposit). Prose cites the concept DOI; a reproducibility
   # appendix cites the version DOI. Getting this backwards is uncorrectable
   # after publication.
-  concept_doi: "10.5281/zenodo.21632264"   # TODO confirm this is the concept, not a version, DOI
-  concept_doi_url: "https://doi.org/10.5281/zenodo.21632264"
+  # APGI archive concept DOI (all versions), per APGI SSOT v1.2 Table 1.
+  concept_doi: "10.5281/zenodo.21632263"
+  concept_doi_url: "https://doi.org/10.5281/zenodo.21632263"
+  # APGI framework release v1.2 document archive. This is the specification the
+  # service is versioned against, not a DOI for this software. It did not
+  # resolve at doi.org on 2026-12-24; do not describe it as published until it does.
+  framework_release_doi: "10.5281/zenodo.25024109"
   version_doi: null
-  resolves: "unverified"        # set to "verified" once doi.org resolves in a clean browser session
+  resolves: "verified"          # concept_doi resolved at doi.org on 2026-12-24
 
 code:
   # Software release of this repository (app.__version__ / pyproject.toml).
   # Kept in step with apgiframework/apgi-framework releases.
-  version: "1.1.0"
+  version: "1.2.0"
+  framework_version: "1.2"   # APGI specification release
   organisation: "https://github.com/apgiframework"
   repositories:
     - name: "apgi-api"
@@ -53,7 +60,8 @@ code:
       #      toggle for apgiframework/apgi-api to ON.
       #   3. Cut a GitHub Release (the `release.yml` workflow in this repo
       #      tags on push to a `v*` tag) — Zenodo archives it automatically
-      #      and mints a version DOI under the concept DOI above.
+      #      and mints DOIs for the software. (The GitHub integration creates a
+      #      separate concept DOI for the repository, not one under concept_doi.)
       #   4. Set this to true and fill zenodo.version_doi once step 3 has
       #      produced a DOI. This flag cannot be flipped by CI or by an
       #      agent — it reflects a real dashboard toggle only the account

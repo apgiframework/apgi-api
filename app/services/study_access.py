@@ -7,6 +7,7 @@ from fastapi import HTTPException, status
 from sqlalchemy.orm import Session
 
 from app.database.models import Participant, StudyEnrollment, StudyMember
+from app.models.schemas import TokenPayload
 from app.services.authorization import Role, has_any_role
 
 
@@ -25,7 +26,7 @@ def add_study_member(db: Session, study_id: str, user_id: str) -> None:
         db.commit()
 
 
-def can_access_study(db: Session, current_user, study_id: str) -> bool:
+def can_access_study(db: Session, current_user: TokenPayload, study_id: str) -> bool:
     if has_any_role(current_user.roles, [Role.ADMIN]):
         return True
     return has_any_role(current_user.roles, [Role.RESEARCHER]) and is_study_member(
@@ -33,14 +34,16 @@ def can_access_study(db: Session, current_user, study_id: str) -> bool:
     )
 
 
-def require_study_access(db: Session, current_user, study_id: str) -> None:
+def require_study_access(db: Session, current_user: TokenPayload, study_id: str) -> None:
     if not can_access_study(db, current_user, study_id):
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN, detail="Not a member of this study"
         )
 
 
-def can_access_participant(db: Session, current_user, participant: Participant) -> bool:
+def can_access_participant(
+    db: Session, current_user: TokenPayload, participant: Participant
+) -> bool:
     """Admin; the participant's owning account; or a researcher who is a member of a
     study the participant is enrolled in."""
     if has_any_role(current_user.roles, [Role.ADMIN]):

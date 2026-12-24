@@ -15,8 +15,8 @@ RUN apt-get update && \
     && rm -rf /var/lib/apt/lists/*
 
 # Copy requirements and install dependencies
-COPY requirements.txt .
-RUN pip install --user --no-cache-dir --no-warn-script-location -r requirements.txt
+COPY requirements-prod.txt .
+RUN pip install --user --no-cache-dir --no-warn-script-location -r requirements-prod.txt
 
 # Runtime stage
 FROM python:3.12-slim

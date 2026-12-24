@@ -232,7 +232,7 @@ This document maps APGI API implementation to industry security frameworks and c
 | SE ID | Criteria | Implementation | Evidence |
 | :----- | :-------- | :--------------- | :-------- |
 | SE1.1 | Security policies | Documented security controls | `docs/COMPLIANCE.md` |
-| SE2.1 | Risk assessment | Threat modeling | `docs/THEORY.md` |
+| SE2.1 | Risk assessment | Threat modeling | Not yet documented |
 | SE3.1 | Security monitoring | Continuous monitoring | `app/middleware/metrics.py` |
 
 ### Availability (AV)

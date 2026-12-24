@@ -5,6 +5,22 @@ the apgiframework/apgi-framework release they ship alongside.
 
 ## [Unreleased]
 
+## [1.2.0] — not yet tagged
+
+Versioned against APGI framework v1.2 (Single Source of Truth, 2026-12-09). The service
+does not implement the APGI equations; see `docs/THEORY.md`.
+
+- Identifiers: concept DOI corrected to 10.5281/zenodo.21632263 (SSOT Table 1); OSF
+  registration DOI, framework version and framework-release DOI added.
+- `docs/THEORY.md` rewritten to match the SSOT scope, core equations and non-claims.
+- Web pages: removed unsupported usage, uptime and SLA claims and examples for SDKs that
+  are not in this repository; wording now refers to access consciousness.
+- CI: fixed the flake8 and `mypy --strict` failures and brought integration tests up to
+  date with study-scoped access, server-side grading and the completion rules.
+- Security: aiohttp 3.14.4, PyJWT 2.15.0, OpenTelemetry 1.45.2 / 0.66b2 (`pip-audit` clean).
+- Deployment: the production image now installs the pinned `requirements-prod.txt`, which
+  includes the Google Cloud clients that `requirements.txt` lacked.
+
 - Operations console at `/console` with a read-only `/v1/ops/*` API (home panels, catalog,
   failures with retry, per-source freshness). Unmeasurable values are `null`/unknown. See `docs/CONSOLE.md`.
 - `participant_sessions.data_origin` / `correlation_id` (migration `add_session_data_origin`),

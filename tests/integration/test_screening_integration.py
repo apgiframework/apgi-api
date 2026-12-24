@@ -48,6 +48,12 @@ def _session(
     return c, pid, resp.json()["participant_session_id"], resp.json()
 
 
+def _ingest_one_trial(c: TestClient, psid: str) -> None:
+    """Completion is refused for a session with no trials."""
+    trial = {"event_id": f"{psid}-0", "seq_no": 0, "task_type": "stroop", "trial_index": 0}
+    assert c.post(f"/v1/participant-sessions/{psid}/trials", json={"events": [trial]}).is_success
+
+
 def _flags(db_engine: Any, psid: str) -> ParticipantSession:
     db = sessionmaker(bind=db_engine)()
     row = db.query(ParticipantSession).filter_by(participant_session_id=psid).one()
@@ -130,6 +136,7 @@ def test_one_norm_session_per_participant_per_battery_version(db_engine: Any) ->
 def test_unscreened_completion_is_kept_out_of_norms(db_engine: Any) -> None:
     _, study_id, (bat,) = _setup(db_engine)
     c, _, psid, _ = _session(db_engine, "u1", study_id, bat)
+    _ingest_one_trial(c, psid)
     assert c.post(f"/v1/participant-sessions/{psid}/complete").status_code == 200
     row = _flags(db_engine, psid)
     assert row.norm_eligible is False
@@ -162,7 +169,8 @@ def test_exclusion_report(db_engine: Any) -> None:
     c1.post(f"/v1/participant-sessions/{s1}/quality", json=GOOD)
     c2.post(f"/v1/participant-sessions/{s2}/quality", json={**GOOD, "is_mobile": True})
     for c, s in ((c1, s1), (c2, s2)):
-        c.post(f"/v1/participant-sessions/{s}/complete")
+        _ingest_one_trial(c, s)
+        assert c.post(f"/v1/participant-sessions/{s}/complete").status_code == 200
     rep = r.get(f"/v1/studies/{study_id}/exclusion-report").json()
     assert rep["n_screened_sessions"] == 2
     assert rep["n_excluded_from_norms"] == 1

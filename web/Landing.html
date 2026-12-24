@@ -197,7 +197,7 @@
                     
                     <div class="max-w-5xl mx-auto text-center mb-32">
                         <h2 class="clash text-5xl md:text-7xl mb-12">
-                            Modeling the <span class="font-serif italic font-normal text-[#838282]">ignition</span> of subjective awareness through allostatic precision.
+                            Modeling the <span class="font-serif italic font-normal text-[#838282]">ignition</span> of conscious access through allostatic precision.
                         </h2>
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-left mt-24">
                             <div>
@@ -224,7 +224,7 @@
                                 </div>
                                 <h3 class="text-xl font-bold mb-4 uppercase tracking-tighter">03. Global Ignition</h3>
                                 <p class="text-[#838282] leading-relaxed">
-                                    Threshold-based activation modeling that replicates the transition from unconscious processing to conscious awareness.
+                                    Threshold-based modeling of a hypothesized transition into access consciousness: availability for report, decision and control.
                                 </p>
                             </div>
                         </div>
@@ -346,27 +346,7 @@
                                 <span class="text-2xl">📡</span>
                             </div>
                             <h4 class="text-xl font-bold mb-4">Deploy</h4>
-                            <p class="text-[#838282] leading-relaxed">Initialize the ignition sequence and begin receiving real-time consciousness metrics.</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Statistics Section -->
-            <section class="py-24 px-6 md:px-12 bg-[#111111] text-[#f2f2f2]">
-                <div class="container mx-auto">
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
-                        <div>
-                            <div class="clash text-6xl md:text-7xl mb-4">15,000+</div>
-                            <p class="uppercase tracking-widest text-sm text-[#f2f2f2]/60">Active Researchers</p>
-                        </div>
-                        <div>
-                            <div class="clash text-6xl md:text-7xl mb-4">50M+</div>
-                            <p class="uppercase tracking-widest text-sm text-[#f2f2f2]/60">Monthly Requests</p>
-                        </div>
-                        <div>
-                            <div class="clash text-6xl md:text-7xl mb-4">99.99%</div>
-                            <p class="uppercase tracking-widest text-sm text-[#f2f2f2]/60">Uptime Record</p>
+                            <p class="text-[#838282] leading-relaxed">Initialize the ignition sequence and begin receiving session metrics.</p>
                         </div>
                     </div>
                 </div>
@@ -388,41 +368,38 @@
                     </div>
                     <div class="bg-[#111111] p-8 md:p-12 rounded-sm overflow-x-auto shadow-2xl">
                         <div id="code-python" class="code-block">
-                            <pre class="font-mono text-sm leading-relaxed text-[#f2f2f2]"><code><span class="text-[#b6b5b5]">import</span> apgi_sdk
+                            <pre class="font-mono text-sm leading-relaxed text-[#f2f2f2]"><code>import os
+import requests
 
-<span class="text-[#838282]"># Initialize secure consciousness simulation</span>
-client = apgi_sdk.<span class="text-[#f2f2f2]">Client</span>(api_key=<span class="text-[#d9d9d9]">"YOUR_API_KEY"</span>)
+# Log in first with POST /v1/auth/login to obtain an access token
+headers = {"Authorization": f"Bearer {os.environ['APGI_TOKEN']}"}
 
-session = client.sessions.<span class="text-[#f2f2f2]">create</span>(
-    model=<span class="text-[#d9d9d9]">"apgi-ignition-v2"</span>,
-    parameters={
-        <span class="text-[#d9d9d9]">"threshold"</span>: <span class="text-[#bfbfbf]">0.85</span>,
-        <span class="text-[#d9d9d9]">"precision_gating"</span>: <span class="text-[#bfbfbf]">True</span>
-    }
+response = requests.post(
+    "https://api.apgiframework.com/v1/sessions",
+    headers=headers,
+    json={"description": "My first session"},
+    timeout=30,
 )
-
-<span class="text-[#b6b5b5]">print</span>(f<span class="text-[#d9d9d9]">"Ignition State: {session.state}"</span>)</code></pre>
+response.raise_for_status()
+print(response.json())</code></pre>
                         </div>
                         <div id="code-js" class="code-block hidden">
-                            <pre class="font-mono text-sm leading-relaxed text-[#f2f2f2]"><code><span class="text-[#b6b5b5]">const</span> { APGI } = <span class="text-[#b6b5b5]">require</span>(<span class="text-[#d9d9d9]">'@apgi/sdk'</span>);
-
-<span class="text-[#838282]">// Connect to the neural engine</span>
-<span class="text-[#b6b5b5]">const</span> client = <span class="text-[#b6b5b5]">new</span> <span class="text-[#f2f2f2]">APGI</span>({ apiKey: <span class="text-[#d9d9d9]">'YOUR_API_KEY'</span> });
-
-<span class="text-[#b6b5b5]">async function</span> <span class="text-[#f2f2f2]">startSimulation</span>() {
-  <span class="text-[#b6b5b5]">const</span> session = <span class="text-[#b6b5b5]">await</span> client.sessions.<span class="text-[#f2f2f2]">initialize</span>({
-    architecture: <span class="text-[#d9d9d9]">'allostatic-core'</span>,
-    realtime: <span class="text-[#bfbfbf]">true</span>
-  });
-  
-  <span class="text-[#f2f2f2]">console</span>.<span class="text-[#f2f2f2]">log</span>(<span class="text-[#d9d9d9]">`Node Active: ${session.id}`</span>);
-}</code></pre>
+                            <pre class="font-mono text-sm leading-relaxed text-[#f2f2f2]"><code>// Log in first with POST /v1/auth/login to obtain an access token
+const response = await fetch('https://api.apgiframework.com/v1/sessions', {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.APGI_TOKEN}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({ description: 'My first session' })
+});
+console.log(await response.json());</code></pre>
                         </div>
                         <div id="code-curl" class="code-block hidden">
-                            <pre class="font-mono text-sm leading-relaxed text-[#f2f2f2]"><code>curl -X POST <span class="text-[#d9d9d9]">"https://api.apgiframework.com/v1/sessions"</span> \
-  -H <span class="text-[#d9d9d9]">"Authorization: Bearer YOUR_API_KEY"</span> \
-  -H <span class="text-[#d9d9d9]">"Content-Type: application/json"</span> \
-  -d <span class="text-[#d9d9d9]">'{ "model": "apgi-core", "precision": 0.99 }'</span></code></pre>
+                            <pre class="font-mono text-sm leading-relaxed text-[#f2f2f2]"><code>curl -X POST "https://api.apgiframework.com/v1/sessions" \
+  -H "Authorization: Bearer $APGI_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{ "description": "My first session" }'</code></pre>
                         </div>
                     </div>
                 </div>
@@ -525,7 +502,6 @@ session = client.sessions.<span class="text-[#f2f2f2]">create</span>(
                                 <li class="text-sm border-b border-[#111111]/5 pb-4">Unlimited Scaling</li>
                                 <li class="text-sm border-b border-[#111111]/5 pb-4">On-Premise Deployment</li>
                                 <li class="text-sm border-b border-[#111111]/5 pb-4">Dedicated Researcher</li>
-                                <li class="text-sm border-b border-[#111111]/5 pb-4">99.99% Guaranteed SLA</li>
                             </ul>
                             <a href="#" id="price-enterprise" class="w-full py-4 text-center border border-[#111111] text-xs font-bold uppercase tracking-widest hover:bg-[#111111] hover:text-white transition-all">Contact Sales</a>
                         </div>
@@ -575,15 +551,6 @@ session = client.sessions.<span class="text-[#f2f2f2]">create</span>(
                             </button>
                             <div class="faq-content">
                                 <p class="text-[#838282] leading-relaxed">Custom architectures are supported on Enterprise plans, allowing researchers to define their own allostatic loops and ignition scoring functions.</p>
-                            </div>
-                        </div>
-                        <div class="faq-item border-b border-[#111111]/10 pb-6">
-                            <button onclick="toggleFaq(this)" class="w-full flex justify-between items-center text-left py-4">
-                                <span class="text-lg font-bold">Is there a service level agreement?</span>
-                                <iconify-icon icon="lucide:chevron-down" class="text-xl"></iconify-icon>
-                            </button>
-                            <div class="faq-content">
-                                <p class="text-[#838282] leading-relaxed">Yes, all Professional and Enterprise plans include a guaranteed uptime SLA of 99.9% and 99.99% respectively, with financial credits for downtime.</p>
                             </div>
                         </div>
                     </div>

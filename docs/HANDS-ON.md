@@ -33,7 +33,7 @@ cd apgi-api
 
 # Verify you're on the right branch (should be already)
 git branch
-# Should show: * claude/project-to-course-Tdx5q
+# Should show: * main
 ```
 
 ### Step 1c: Create Virtual Environment
@@ -489,7 +489,7 @@ This entire flow is what APGI researchers would do to:
 
 - Set up a consciousness modeling experiment
 - Apply a stimulus (e.g., visual flash)
-- Measure how the system responded (precision gates, synchrony, consciousness level)
+- Measure how the system responded (session state from the placeholder engine; these are not APGI results, see [THEORY.md](./THEORY.md))
 - Analyze results
 
 ## Troubleshooting

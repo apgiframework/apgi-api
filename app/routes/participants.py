@@ -41,9 +41,7 @@ from app.schemas.research import (
     ParticipantResponse,
 )
 from app.services.authorization import (
-    Role,
     get_current_user,
-    has_any_role,
     log_audit_event,
 )
 from app.services.consent import has_active_consent, record_consent, revoke_consent

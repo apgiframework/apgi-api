@@ -38,7 +38,7 @@ def normalize_timestamp(value: Any) -> Optional[str]:
         value = datetime.fromisoformat(value)
     if value.tzinfo is not None:
         value = value.astimezone(timezone.utc).replace(tzinfo=None)
-    return value.isoformat(timespec="microseconds")
+    return str(value.isoformat(timespec="microseconds"))
 
 
 def get_signing_key(version: Optional[str]) -> Optional[str]:

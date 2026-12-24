@@ -154,7 +154,24 @@ class TestParticipantAndConsent:
             resp = other_client.get(f"/v1/participants/{participant_id}")
         assert resp.status_code == 403
 
-        # The researcher can read any participant.
+        # A researcher reads a participant only through a study they belong to.
+        resp = researcher_client.get(f"/v1/participants/{participant_id}")
+        assert resp.status_code == 403
+
+        study_id, battery_id = _create_study_and_battery(researcher_client)
+        participant_client.post(
+            f"/v1/participants/{participant_id}/consents",
+            json={"consent_type": "research_participation"},
+        )
+        enrolled = participant_client.post(
+            "/v1/participant-sessions",
+            json={
+                "participant_id": participant_id,
+                "study_id": study_id,
+                "battery_id": battery_id,
+            },
+        )
+        assert enrolled.status_code == 201, enrolled.text
         resp = researcher_client.get(f"/v1/participants/{participant_id}")
         assert resp.status_code == 200
 

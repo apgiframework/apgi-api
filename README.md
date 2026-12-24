@@ -7,7 +7,9 @@ REST API for Allostatic Precision-Gated Ignition (APGI) consciousness modeling a
 
 - **Researcher (ORCID):** [Dimitry Pesochin](https://orcid.org/0009-0005-0328-2896) `0009-0005-0328-2896`
 - **OSF preregistration:** [t5hcq](https://osf.io/t5hcq) &middot; instrument: [yk29g](https://osf.io/yk29g)
-- **Zenodo concept DOI:** [10.5281/zenodo.21632264](https://doi.org/10.5281/zenodo.21632264) (unverified — do not cite until confirmed to resolve)
+- **OSF registration DOI:** [10.17605/OSF.IO/YK29G](https://doi.org/10.17605/OSF.IO/YK29G)
+- **APGI framework version:** `1.2`
+- **Zenodo concept DOI:** [10.5281/zenodo.21632263](https://doi.org/10.5281/zenodo.21632263)
 - **Version DOI:** _not yet minted — cut a tagged release_
 - **Web:** [https://apgiframework.com](https://apgiframework.com) &middot; API: [https://api.apgiframework.com](https://api.apgiframework.com) (v1)
 - **Licences:** code `Apache-2.0` &middot; docs `CC-BY-4.0` &middot; reference dataset `restricted`

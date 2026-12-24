@@ -18,6 +18,9 @@ from app.main import create_app
 from app.models.schemas import TokenPayload
 from app.services.authorization import get_current_user
 from app.services.identifiers import load_identifiers
+from tests.integration.grading_support import raw_response, stroop_key  # noqa: F401
+
+pytestmark = pytest.mark.usefixtures("stroop_key")
 
 
 def _make_user(roles: list[str], user_id: str) -> TokenPayload:
@@ -101,7 +104,7 @@ def _run_one_session(
             "task_type": "stroop",
             "trial_index": i,
             "rt_ms": 400 + i * 5,
-            "correct": correct,
+            "response_value": raw_response(correct),
         }
         for i, correct in enumerate(accuracy_pattern)
     ]

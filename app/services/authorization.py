@@ -581,8 +581,8 @@ def log_audit_event(
             chain_seq=chain_seq,
             signing_key_version=key_version,
         )
-        head.last_seq = chain_seq
-        head.last_record_sha256 = record_sha256(
+        head.last_seq = chain_seq  # type: ignore[assignment]
+        head.last_record_sha256 = record_sha256(  # type: ignore[assignment]
             audit_id,
             user_id,
             action,
