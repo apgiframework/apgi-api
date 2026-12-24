@@ -10,7 +10,7 @@ REST API for Allostatic Precision-Gated Ignition (APGI) consciousness modeling a
 - **OSF registration DOI:** [10.17605/OSF.IO/YK29G](https://doi.org/10.17605/OSF.IO/YK29G)
 - **APGI framework version:** `1.2`
 - **Zenodo concept DOI:** [10.5281/zenodo.21632263](https://doi.org/10.5281/zenodo.21632263)
-- **Version DOI:** _not yet minted — cut a tagged release_
+- **Version DOI:** _none — this software is not archived on Zenodo_
 - **Web:** [https://apgiframework.com](https://apgiframework.com) &middot; API: [https://api.apgiframework.com](https://api.apgiframework.com) (v1)
 - **Licences:** code `MIT` &middot; docs `CC-BY-4.0` &middot; reference dataset `restricted`
 - **Release state:** `pre-registered`

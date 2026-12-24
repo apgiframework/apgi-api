@@ -79,7 +79,7 @@ def render_readme_block(ids: dict[str, Any]) -> str:
         f"- **APGI framework version:** `{ids['code']['framework_version']}`",
         f"- **Zenodo concept DOI:** [{zenodo['concept_doi']}]({zenodo['concept_doi_url']})"
         f"{resolves_note}",
-        f"- **Version DOI:** {zenodo['version_doi'] or '_not yet minted — cut a tagged release_'}",
+        f"- **Version DOI:** {zenodo['version_doi'] or '_none — this software is not archived on Zenodo_'}",
         f"- **Web:** [{web['site']}]({web['site']}) &middot; "
         f"API: [{web['api']}]({web['api']}) ({web['api_version']})",
         f"- **Licences:** code `{licences['code']}` &middot; docs `{licences['documentation']}` "

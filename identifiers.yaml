@@ -38,8 +38,8 @@ zenodo:
   concept_doi: "10.5281/zenodo.21632263"
   concept_doi_url: "https://doi.org/10.5281/zenodo.21632263"
   # APGI framework release v1.2 document archive. This is the specification the
-  # service is versioned against, not a DOI for this software. It did not
-  # resolve at doi.org on 2026-12-24; do not describe it as published until it does.
+  # service is versioned against, not a DOI for this software. Its files were being
+  # uploaded on 2026-12-24 and it was not yet open to the public.
   framework_release_doi: "10.5281/zenodo.25024109"
   version_doi: null
   resolves: "verified"          # concept_doi resolved at doi.org on 2026-12-24
@@ -53,19 +53,7 @@ code:
   repositories:
     - name: "apgi-api"
       role: "apgi-core service"
-      # TODO (manual, one-time, requires the repo owner's Zenodo login):
-      #   1. Sign in to https://zenodo.org with the GitHub account that owns
-      #      this repository.
-      #   2. Go to https://zenodo.org/account/settings/github/ and flip the
-      #      toggle for apgiframework/apgi-api to ON.
-      #   3. Cut a GitHub Release (the `release.yml` workflow in this repo
-      #      tags on push to a `v*` tag) — Zenodo archives it automatically
-      #      and mints DOIs for the software. (The GitHub integration creates a
-      #      separate concept DOI for the repository, not one under concept_doi.)
-      #   4. Set this to true and fill zenodo.version_doi once step 3 has
-      #      produced a DOI. This flag cannot be flipped by CI or by an
-      #      agent — it reflects a real dashboard toggle only the account
-      #      owner can set.
+      # Deliberately off: the owner decided this software needs no DOI of its own.
       zenodo_hook: false
       citable: true
     - name: "apgi-battery"

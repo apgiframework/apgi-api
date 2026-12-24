@@ -1,11 +1,8 @@
 name: Release
 
-# Cutting a GitHub Release from a v* tag is what triggers Zenodo to archive
-# the repository and mint a version DOI under the concept DOI in
-# identifiers.yaml — but only once the Zenodo GitHub hook has actually been
-# enabled by hand (see identifiers.yaml's code.repositories[].zenodo_hook
-# TODO). This workflow does not talk to Zenodo directly; Zenodo listens for
-# the release event itself once that one-time dashboard step is done.
+# Creates the GitHub Release for a v* tag. Zenodo archiving is deliberately not
+# enabled for this repository, so no DOI is minted. The same tag also starts the
+# production deployment in deploy.yml.
 
 on:
   push:

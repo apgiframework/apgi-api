@@ -5,10 +5,18 @@ the apgiframework/apgi-framework release they ship alongside.
 
 ## [Unreleased]
 
-## [1.2.0] — not yet tagged
+## [1.2.0] — 2026-12-24
 
 Versioned against APGI framework v1.2 (Single Source of Truth, 2026-12-09). The service
 runs the v1.2 core for simulation sessions only; see `docs/THEORY.md`.
+
+Known limitations:
+
+- The server does not score accuracy: no answer keys are shipped.
+- Ethics approval and privacy review are pending. Do not enroll participants.
+- Latent simulation values (S, θ, precisions) are withheld by the identifiability gate.
+- The framework release DOI 10.5281/zenodo.25024109 is not yet public.
+- The software has no DOI of its own.
 
 - Identifiers: concept DOI corrected to 10.5281/zenodo.21632263 (SSOT Table 1); OSF
   registration DOI, framework version and framework-release DOI added.
