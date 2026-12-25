@@ -10,6 +10,7 @@ the apgiframework/apgi-framework release they ship alongside.
 - Migrations after `add_nof1_experiment_engine` run on a database where application
   startup had already created some of their tables.
 - The audit-chain migration no longer fails on a database that holds audit records.
+- Migrations accept a database URL whose password is percent-encoded.
 
 ## [1.2.0] — 2026-12-24
 
