@@ -8,6 +8,8 @@ Create Date: 2026-10-28
 import sqlalchemy as sa
 from alembic import op
 
+from app.alembic.idempotent import add_column, create_index
+
 revision = "add_session_screening_and_form_order"
 down_revision = "add_acquisition_uploads"
 branch_labels = None
@@ -26,10 +28,10 @@ _SESSION_COLUMNS = [
 
 def upgrade() -> None:
     for col in _SESSION_COLUMNS:
-        op.add_column("participant_sessions", col.copy())
+        add_column("participant_sessions", col.copy())
     for name in ("device_tier", "device_fingerprint_hash", "email_hash", "norm_eligible"):
-        op.create_index(f"ix_participant_sessions_{name}", "participant_sessions", [name])
-    op.add_column("study_enrollments", sa.Column("form_order", sa.JSON(), nullable=True))
+        create_index(f"ix_participant_sessions_{name}", "participant_sessions", [name])
+    add_column("study_enrollments", sa.Column("form_order", sa.JSON(), nullable=True))
 
 
 def downgrade() -> None:

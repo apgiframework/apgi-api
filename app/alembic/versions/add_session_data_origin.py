@@ -8,6 +8,8 @@ Create Date: 2026-10-30
 import sqlalchemy as sa
 from alembic import op
 
+from app.alembic.idempotent import add_column, create_index
+
 revision = "add_session_data_origin"
 down_revision = "add_explorer_event_idempotency"
 branch_labels = None
@@ -15,10 +17,10 @@ depends_on = None
 
 
 def upgrade() -> None:
-    op.add_column("participant_sessions", sa.Column("data_origin", sa.String(20), nullable=True))
-    op.add_column("participant_sessions", sa.Column("correlation_id", sa.String(64), nullable=True))
-    op.create_index("ix_participant_sessions_data_origin", "participant_sessions", ["data_origin"])
-    op.create_index(
+    add_column("participant_sessions", sa.Column("data_origin", sa.String(20), nullable=True))
+    add_column("participant_sessions", sa.Column("correlation_id", sa.String(64), nullable=True))
+    create_index("ix_participant_sessions_data_origin", "participant_sessions", ["data_origin"])
+    create_index(
         "ix_participant_sessions_correlation_id", "participant_sessions", ["correlation_id"]
     )
 

@@ -8,6 +8,8 @@ Create Date: 2026-10-30
 import sqlalchemy as sa
 from alembic import op
 
+from app.alembic.idempotent import add_column, create_index
+
 revision = "add_session_metadata"
 down_revision = "add_ops_alerts"
 branch_labels = None
@@ -15,18 +17,18 @@ depends_on = None
 
 
 def upgrade() -> None:
-    op.add_column(
+    add_column(
         "participant_sessions", sa.Column("administration_mode", sa.String(24), nullable=True)
     )
-    op.add_column("participant_sessions", sa.Column("app_version", sa.String(40), nullable=True))
-    op.add_column("participant_sessions", sa.Column("browser_family", sa.String(40), nullable=True))
-    op.create_index(
+    add_column("participant_sessions", sa.Column("app_version", sa.String(40), nullable=True))
+    add_column("participant_sessions", sa.Column("browser_family", sa.String(40), nullable=True))
+    create_index(
         "ix_participant_sessions_administration_mode",
         "participant_sessions",
         ["administration_mode"],
     )
-    op.add_column("study_enrollments", sa.Column("partition", sa.String(16), nullable=True))
-    op.create_index("ix_study_enrollments_partition", "study_enrollments", ["partition"])
+    add_column("study_enrollments", sa.Column("partition", sa.String(16), nullable=True))
+    create_index("ix_study_enrollments_partition", "study_enrollments", ["partition"])
 
 
 def downgrade() -> None:

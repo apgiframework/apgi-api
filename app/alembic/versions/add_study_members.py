@@ -7,6 +7,8 @@ Revises: reconcile_orm_drift
 import sqlalchemy as sa
 from alembic import op
 
+from app.alembic.idempotent import create_index, create_table
+
 revision = "add_study_members"
 down_revision = "reconcile_orm_drift"
 branch_labels = None
@@ -14,7 +16,7 @@ depends_on = None
 
 
 def upgrade() -> None:
-    op.create_table(
+    create_table(
         "study_members",
         sa.Column("study_id", sa.String(length=36), nullable=False),
         sa.Column("user_id", sa.String(length=36), nullable=False),
@@ -25,7 +27,7 @@ def upgrade() -> None:
         sa.ForeignKeyConstraint(["user_id"], ["users.user_id"], ondelete="CASCADE"),
         sa.PrimaryKeyConstraint("study_id", "user_id"),
     )
-    op.create_index("ix_study_members_user_id", "study_members", ["user_id"])
+    create_index("ix_study_members_user_id", "study_members", ["user_id"])
 
 
 def downgrade() -> None:

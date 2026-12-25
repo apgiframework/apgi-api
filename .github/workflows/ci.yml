@@ -300,6 +300,12 @@ jobs:
         run: |
           alembic downgrade -2
           alembic upgrade head
+      - name: Upgrade a database whose tables the app already created
+        run: |
+          alembic downgrade add_nof1_experiment_engine
+          python -c "from app.database.connection import engine; from app.database.models import Base; Base.metadata.create_all(bind=engine)"
+          alembic upgrade head
+          PYTHONPATH=. python scripts/check_migration_drift.py
 
   gate-contract:
     name: gate-contract

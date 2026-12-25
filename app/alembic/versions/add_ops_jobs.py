@@ -8,6 +8,8 @@ Create Date: 2026-10-30
 import sqlalchemy as sa
 from alembic import op
 
+from app.alembic.idempotent import add_column, create_index, create_table
+
 revision = "add_ops_jobs"
 down_revision = "add_session_data_origin"
 branch_labels = None
@@ -15,11 +17,11 @@ depends_on = None
 
 
 def upgrade() -> None:
-    op.add_column("acquisition_uploads", sa.Column("correlation_id", sa.String(64), nullable=True))
-    op.create_index(
+    add_column("acquisition_uploads", sa.Column("correlation_id", sa.String(64), nullable=True))
+    create_index(
         "ix_acquisition_uploads_correlation_id", "acquisition_uploads", ["correlation_id"]
     )
-    op.create_table(
+    create_table(
         "ops_jobs",
         sa.Column("job_id", sa.String(36), primary_key=True),
         sa.Column("kind", sa.String(32), nullable=False),
@@ -34,9 +36,9 @@ def upgrade() -> None:
         sa.Column("finished_at", sa.DateTime(timezone=True), nullable=True),
         sa.Column("lease_expires_at", sa.DateTime(timezone=True), nullable=True),
     )
-    op.create_index("idx_ops_jobs_kind_ref", "ops_jobs", ["kind", "ref"])
-    op.create_index("idx_ops_jobs_status", "ops_jobs", ["status"])
-    op.create_index("ix_ops_jobs_correlation_id", "ops_jobs", ["correlation_id"])
+    create_index("idx_ops_jobs_kind_ref", "ops_jobs", ["kind", "ref"])
+    create_index("idx_ops_jobs_status", "ops_jobs", ["status"])
+    create_index("ix_ops_jobs_correlation_id", "ops_jobs", ["correlation_id"])
 
 
 def downgrade() -> None:
