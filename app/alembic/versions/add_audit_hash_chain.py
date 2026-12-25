@@ -12,6 +12,8 @@ performs on `user_id`; a trigger holds even for the table owner, unlike REVOKE.
 import sqlalchemy as sa
 from alembic import op
 
+from app.alembic.idempotent import add_column, create_unique_constraint
+
 revision = "add_audit_hash_chain"
 down_revision = "add_acquisition_uploads"
 branch_labels = None
@@ -19,10 +21,10 @@ depends_on = None
 
 
 def upgrade() -> None:
-    op.add_column("audit_logs", sa.Column("chain_seq", sa.BigInteger(), nullable=True))
-    op.add_column("audit_logs", sa.Column("prev_record_sha256", sa.String(64), nullable=True))
-    op.add_column("audit_logs", sa.Column("signing_key_version", sa.String(32), nullable=True))
-    op.create_unique_constraint("uq_audit_logs_chain_seq", "audit_logs", ["chain_seq"])
+    add_column("audit_logs", sa.Column("chain_seq", sa.BigInteger(), nullable=True))
+    add_column("audit_logs", sa.Column("prev_record_sha256", sa.String(64), nullable=True))
+    add_column("audit_logs", sa.Column("signing_key_version", sa.String(32), nullable=True))
+    create_unique_constraint("uq_audit_logs_chain_seq", "audit_logs", ["chain_seq"])
 
     if op.get_bind().dialect.name != "postgresql":
         return
@@ -46,6 +48,7 @@ def upgrade() -> None:
         $$ LANGUAGE plpgsql
         """
     )
+    op.execute("DROP TRIGGER IF EXISTS audit_logs_append_only ON audit_logs")
     op.execute(
         "CREATE TRIGGER audit_logs_append_only BEFORE UPDATE OR DELETE ON audit_logs "
         "FOR EACH ROW EXECUTE FUNCTION audit_logs_append_only()"

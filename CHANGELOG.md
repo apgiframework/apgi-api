@@ -5,6 +5,12 @@ the apgiframework/apgi-framework release they ship alongside.
 
 ## [Unreleased]
 
+### Fixed
+
+- Migrations after `add_nof1_experiment_engine` run on a database where application
+  startup had already created some of their tables.
+- The audit-chain migration no longer fails on a database that holds audit records.
+
 ## [1.2.0] — 2026-12-24
 
 Versioned against APGI framework v1.2 (Single Source of Truth, 2026-12-09). The service

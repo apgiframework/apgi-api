@@ -17,6 +17,8 @@ Create Date: 2026-11-05
 import sqlalchemy as sa
 from alembic import op
 
+from app.alembic.idempotent import add_column, create_table
+
 revision = "audit_chain_bind_metadata"
 down_revision = "add_study_members"
 branch_labels = None
@@ -24,13 +26,20 @@ depends_on = None
 
 
 def upgrade() -> None:
-    op.add_column("audit_logs", sa.Column("actor_id", sa.String(36), nullable=True))
-    op.add_column(
+    add_column("audit_logs", sa.Column("actor_id", sa.String(36), nullable=True))
+    add_column(
         "audit_logs",
         sa.Column("canonical_version", sa.Integer(), nullable=False, server_default="1"),
     )
-    op.execute("UPDATE audit_logs SET actor_id = user_id")
-    op.create_table(
+    # The append-only trigger rejects this backfill, so lift it for the one
+    # statement. The migration is one transaction: no other writer sees the gap.
+    postgres = op.get_bind().dialect.name == "postgresql"
+    if postgres:
+        op.execute("ALTER TABLE audit_logs DISABLE TRIGGER audit_logs_append_only")
+    op.execute("UPDATE audit_logs SET actor_id = user_id WHERE actor_id IS NULL")
+    if postgres:
+        op.execute("ALTER TABLE audit_logs ENABLE TRIGGER audit_logs_append_only")
+    create_table(
         "audit_chain_head",
         sa.Column("id", sa.Integer(), primary_key=True),
         sa.Column("last_seq", sa.BigInteger(), nullable=False, server_default="0"),
@@ -47,14 +56,19 @@ def upgrade() -> None:
             AuditLog.chain_seq.desc()
         ).limit(1)
     ).first()
-    if tail is None:
+    if bind.execute(sa.text("SELECT 1 FROM audit_chain_head WHERE id = 1")).first():
+        seq, digest = None, None
+    elif tail is None:
         seq, digest = 0, GENESIS_HASH
     else:
         seq, digest = int(tail.chain_seq), record_sha256_of_row(tail)
-    bind.execute(
-        sa.text("INSERT INTO audit_chain_head (id, last_seq, last_record_sha256) VALUES (1, :s, :h)"),
-        {"s": seq, "h": digest},
-    )
+    if seq is not None:
+        bind.execute(
+            sa.text(
+                "INSERT INTO audit_chain_head (id, last_seq, last_record_sha256) VALUES (1, :s, :h)"
+            ),
+            {"s": seq, "h": digest},
+        )
 
     if bind.dialect.name != "postgresql":
         return

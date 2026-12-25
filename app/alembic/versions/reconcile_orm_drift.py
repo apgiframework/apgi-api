@@ -14,6 +14,8 @@ CI drift gate (scripts/check_migration_drift.py) compares structure.
 import sqlalchemy as sa
 from alembic import op
 
+from app.alembic.idempotent import add_column, create_table
+
 revision = "reconcile_orm_drift"
 down_revision = "add_governance_tables"
 branch_labels = None
@@ -21,7 +23,7 @@ depends_on = None
 
 
 def upgrade() -> None:
-    op.create_table(
+    create_table(
         "processed_webhook_events",
         sa.Column(
             "event_id",
@@ -39,7 +41,7 @@ def upgrade() -> None:
         ),
         sa.PrimaryKeyConstraint("event_id"),
     )
-    op.create_table(
+    create_table(
         "orders",
         sa.Column(
             "order_id", sa.String(length=36), nullable=False, comment="Unique order identifier"
@@ -77,7 +79,7 @@ def upgrade() -> None:
         sa.ForeignKeyConstraint(["user_id"], ["users.user_id"], ondelete="CASCADE"),
         sa.PrimaryKeyConstraint("order_id"),
     )
-    op.create_table(
+    create_table(
         "subscriptions",
         sa.Column(
             "subscription_id",
@@ -144,7 +146,7 @@ def upgrade() -> None:
         sa.ForeignKeyConstraint(["user_id"], ["users.user_id"], ondelete="CASCADE"),
         sa.PrimaryKeyConstraint("subscription_id"),
     )
-    op.add_column(
+    add_column(
         "refresh_tokens",
         sa.Column(
             "token_sha256",
@@ -153,7 +155,7 @@ def upgrade() -> None:
             comment="SHA-256 hash for fast lookup",
         ),
     )
-    op.add_column(
+    add_column(
         "webhook_deliveries",
         sa.Column(
             "resolved_ip",
