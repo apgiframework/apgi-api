@@ -155,10 +155,6 @@ This service is versioned against APGI framework v1.2 and the APGI Single Source
 - **Not checked here.** Experimental background tasks can call a separate `apgi_system` package if one is installed. Its conformance has not been checked in this repository.
 - **Limits.** No confirmatory data have been collected. A proof, a passing test or a coverage figure is not empirical evidence for APGI.
 
-## License
-
-Code: MIT, see [LICENSE](LICENSE). Documentation: CC BY 4.0.
-
 ## Citation
 
 Cite the APGI corpus through the concept DOI listed below. This software has no DOI of its own. Machine-readable metadata is in [`CITATION.cff`](CITATION.cff).
@@ -176,10 +172,6 @@ Cite the APGI corpus through the concept DOI listed below. This software has no 
 - **Licences:** code `MIT` &middot; docs `CC-BY-4.0` &middot; reference dataset `restricted`
 - **Release state:** `pre-registered`
 
-| Repository | Role | Zenodo |
-|---|---|---|
-| [`apgi-api`](https://github.com/apgiframework/apgi-api) | apgi-core service | citable |
-| [`apgi-battery`](https://github.com/apgiframework/apgi-battery) | jsPsych behavioural tasks | citable |
-| [`apgi-analysis`](https://github.com/apgiframework/apgi-analysis) | PyMC pipeline; K7a structural, K7c recovery | citable |
+## License
 
-<!-- IDENTIFIERS:END -->
+Code: MIT, see [LICENSE](LICENSE). Documentation: CC BY 4.0.
